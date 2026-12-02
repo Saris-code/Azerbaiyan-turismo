@@ -491,12 +491,16 @@ nav a:focus-visible,
     .grid-cultura {
         grid-template-columns: 1fr;
     }
-
     .grid-cultura .card:last-child,
     .grid-cultura .tarjeta:last-child {
         width: 100%;
     }
-
+    .menu-navegacion ul,
+    nav ul {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 10px;
+    }
     .menu-navegacion .submenu,
     nav .submenu {
         position: static;

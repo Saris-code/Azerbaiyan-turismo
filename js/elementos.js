@@ -13,6 +13,7 @@ function configurarMenuDesplegable() {
     const itemsConSubmenu = document.querySelectorAll(
         ".menu-navegacion li.tiene-submenu, nav li.tiene-submenu"
     );
+    let toqueRecienteEnlace = null;
 
     function cerrarSubmenu(item) {
         item.classList.remove("abierto");
@@ -41,20 +42,25 @@ function configurarMenuDesplegable() {
 
         if (!submenu) return;
 
-        // Ratón: abrir al entrar y cerrar al salir hacia fuera del ítem
+        // Ratón (escritorio)
         item.addEventListener("mouseover", () => {
-            abrirSubmenu(item);
+            if (window.innerWidth > 768) {
+                abrirSubmenu(item);
+            }
         });
 
         item.addEventListener("mouseout", (evento) => {
-            if (!item.contains(evento.relatedTarget)) {
+            if (window.innerWidth > 768 && !item.contains(evento.relatedTarget)) {
                 cerrarSubmenu(item);
             }
         });
 
-        // Teclado / foco: abrir cuando el foco entra al ítem
-        item.addEventListener("focusin", () => {
-            abrirSubmenu(item);
+        // Teclado / foco (evita interferir con el toque en pantalla táctil)
+        item.addEventListener("focusin", (evento) => {
+            if (toqueRecienteEnlace === enlacePadre) return;
+            if (evento.target !== enlacePadre || evento.detail === 0) {
+                abrirSubmenu(item);
+            }
         });
 
         item.addEventListener("focusout", (evento) => {
@@ -63,18 +69,25 @@ function configurarMenuDesplegable() {
             }
         });
 
-        // Clic o teclas Enter/Espacio en el enlace principal
         if (enlacePadre) {
+            enlacePadre.addEventListener("touchstart", () => {
+                toqueRecienteEnlace = enlacePadre;
+            }, { passive: true });
+
             enlacePadre.addEventListener("click", (evento) => {
-                const estaAbierto = item.classList.contains("abierto");
-                if (window.innerWidth <= 768 || evento.detail === 0) {
-                    if (!estaAbierto) {
-                        evento.preventDefault();
-                        abrirSubmenu(item);
-                    } else if (window.innerWidth <= 768) {
-                        evento.preventDefault();
-                        cerrarSubmenu(item);
-                    }
+                const esMovil = window.innerWidth <= 768;
+                const vinoDeToque = toqueRecienteEnlace === enlacePadre;
+                toqueRecienteEnlace = null;
+
+                // En móvil, al tocar el enlace principal permite ir a cultura.html / cultura-en.html
+                if (esMovil && vinoDeToque) {
+                    return;
+                }
+
+                // Por teclado (Enter/Espacio sin clic de ratón) abre el submenú si aún está cerrado
+                if (!esMovil && evento.detail === 0 && !item.classList.contains("abierto")) {
+                    evento.preventDefault();
+                    abrirSubmenu(item);
                 }
             });
 
@@ -93,7 +106,6 @@ function configurarMenuDesplegable() {
             });
         }
 
-        // Cerrar con Escape desde cualquier enlace dentro del submenú
         submenu.addEventListener("keydown", (evento) => {
             if (evento.key === "Escape") {
                 evento.preventDefault();
@@ -105,7 +117,6 @@ function configurarMenuDesplegable() {
         });
     });
 
-    // Cierre global con Escape o al hacer clic fuera del menú
     document.addEventListener("keydown", (evento) => {
         if (evento.key === "Escape") {
             itemsConSubmenu.forEach((item) => cerrarSubmenu(item));
@@ -120,7 +131,6 @@ function configurarMenuDesplegable() {
         });
     });
 }
-
 /* ----------------------------------------------------------
    2. SLIDERS / CARRUSELES INDEPENDIENTES + PAUSA EXPLÍCITA
    ---------------------------------------------------------- */
