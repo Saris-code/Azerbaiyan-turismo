@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Azerbaiyán Turístico - Destinos</title>
+    <link rel="icon" href="../img/logo.png">
+    <link rel="stylesheet" href="../css/estilos.css">
+</head>
+<body>
+    <div class="barra-superior">
+        <span id="mensaje-bienvenida" class="mensaje-dinamico">¡Bienvenido a Azerbaiyán!</span>
+        <span class="idiomas"><a href="destinos.html">ES</a> | <a href="destinos-en.html">EN</a></span>
+    </div>
+
+    <header class="cabecera">
+        <div class="contenedor-cabecera">
+            <a href="index.html" class="logo">
+                <img src="../img/logo.png" alt="Logo Azerbaiyán Turístico">
+            </a>
+            <nav class="menu-navegacion" aria-label="Navegación principal">
+                <ul>
+                    <li><a href="index.html">Inicio</a></li>
+                    <li class="tiene-submenu">
+                        <a href="destinos.html" class="activo" aria-haspopup="true" aria-expanded="false">Destinos ▾</a>
+                        <ul class="submenu">
+                            <li><a href="destinos.html">Todos los destinos</a></li>
+                            <li><a href="patrimonio.html#ruta-baku">Bakú y Gobustán</a></li>
+                            <li><a href="patrimonio.html#ruta-sheki">Sheki y Yanar Dag</a></li>
+                        </ul>
+                    </li>
+                    <li class="tiene-submenu">
+                        <a href="cultura.html" aria-haspopup="true" aria-expanded="false">Cultura ▾</a>
+                        <ul class="submenu">
+                            <li><a href="cultura.html">Expresiones culturales</a></li>
+                            <li><a href="patrimonio.html#patrimonio-unesco">Patrimonio UNESCO</a></li>
+                            <li><a href="patrimonio.html#gastronomia-rituales">Gastronomía y Té</a></li>
+                        </ul>
+                    </li>
+                    <li><a href="patrimonio.html">Guía Ampliada</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section class="encabezado-seccion">
+            <h1>RECORRIDOS HISTÓRICOS Y PATRIMONIO</h1>
+            <p>Explora la riqueza arquitectónica y arqueológica del país</p>
+        </section>
+
+        <section class="seccion-destacada">
+            <h2>DESTINOS EMBLEMÁTICOS</h2>
+            <div class="grid-cuadricula">
+                <article class="card">
+                    <img src="../img/baku_1.jpg" alt="Ciudad amurallada de Icherisheher y Torres de la Llama en Bakú">
+                    <div class="card-contenido">
+                        <h3>Bakú e Icherisheher</h3>
+                        <p>La ciudad antigua amurallada resguarda la histórica Torre de la Doncella y el Palacio de los Shirvanshahs, contrastando elegantemente con la modernidad contemporánea de las futuristas Torres de la Llama.</p>
+                        <a href="patrimonio.html#ruta-baku" class="btn-saber-mas">Más detalles</a>
+                    </div>
+                </article>
+
+                <article class="card">
+                    <img src="../img/gobustan_1.jpg" alt="Arte rupestre milenario en los Petroglifos de Gobustán">
+                    <div class="card-contenido">
+                        <h3>Petroglifos de Gobustán</h3>
+                        <p>Parque nacional declarado Patrimonio de la Humanidad por la UNESCO, albergando miles de grabados rupestres que testimonian más de 40,000 años de historia de la civilización humana en la región del Cáucaso.</p>
+                        <a href="patrimonio.html#ruta-baku" class="btn-saber-mas">Más detalles</a>
+                    </div>
+                </article>
+
+                <article class="card">
+                    <img src="../img/sheki.jpg" alt="Arquitectura tradicional y vitrales Shebeke en el Palacio de Sheki">
+                    <div class="card-contenido">
+                        <h3>Palacio de Sheki</h3>
+                        <p>Joya arquitectónica de la histórica Ruta de la Seda, famosa por sus deslumbrantes ventanales de vitrales artesanales (Shebeke) construidos magistralmente sin utilizar un solo clavo o pegamento.</p>
+                        <a href="patrimonio.html#ruta-sheki" class="btn-saber-mas">Más detalles</a>
+                    </div>
+                </article>
+
+                <article class="card">
+                    <img src="../img/yanar-dag.jpg" alt="Llama de gas natural ardiendo de forma incesante en Yanar Dag">
+                    <div class="card-contenido">
+                        <h3>Yanar Dag (Montaña de Fuego)</h3>
+                        <p>Una colina sagrada donde una impresionante llama de gas natural arde de manera incesante en la ladera, dando vida tangible a la mística denominación de Azerbaiyán como la "Tierra de Fuego".</p>
+                        <a href="patrimonio.html#ruta-sheki" class="btn-saber-mas">Más detalles</a>
+                    </div>
+                </article>
+            </div>
+        </section>
+    </main>
+
+    <footer class="pie-pagina">
+        <p>&copy; 2026 Guía Turística de Azerbaiyán - Proyecto Académico UNAD | Accesibilidad</p>
+    </footer>
+
+    <script src="../js/elementos.js"></script>
+</body>
+</html>

@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Azerbaiyán Turístico - Cultura</title>
+    <link rel="icon" href="../img/logo.png">
+    <link rel="stylesheet" href="../css/estilos.css">
+</head>
+<body>
+    <div class="barra-superior">
+        <span id="mensaje-bienvenida" class="mensaje-dinamico">¡Bienvenido a Azerbaiyán!</span>
+        <span class="idiomas"><a href="cultura.html">ES</a> | <a href="cultura-en.html">EN</a></span>
+    </div>
+
+    <header class="cabecera">
+        <div class="contenedor-cabecera">
+            <a href="index.html" class="logo">
+                <img src="../img/logo.png" alt="Logo Azerbaiyán Turístico">
+            </a>
+            <nav class="menu-navegacion" aria-label="Navegación principal">
+                <ul>
+                    <li><a href="index.html">Inicio</a></li>
+                    <li class="tiene-submenu">
+                        <a href="destinos.html" aria-haspopup="true" aria-expanded="false">Destinos ▾</a>
+                        <ul class="submenu">
+                            <li><a href="destinos.html">Todos los destinos</a></li>
+                            <li><a href="patrimonio.html#ruta-baku">Bakú y Gobustán</a></li>
+                            <li><a href="patrimonio.html#ruta-sheki">Sheki y Yanar Dag</a></li>
+                        </ul>
+                    </li>
+                    <li class="tiene-submenu">
+                        <a href="cultura.html" class="activo" aria-haspopup="true" aria-expanded="false">Cultura ▾</a>
+                        <ul class="submenu">
+                            <li><a href="cultura.html">Expresiones culturales</a></li>
+                            <li><a href="patrimonio.html#patrimonio-unesco">Patrimonio UNESCO</a></li>
+                            <li><a href="patrimonio.html#gastronomia-rituales">Gastronomía y Té</a></li>
+                        </ul>
+                    </li>
+                    <li><a href="patrimonio.html">Guía Ampliada</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section class="encabezado-seccion">
+            <h1>EXPRESIONES CULTURALES Y TRADICIONALES</h1>
+            <p>Un homenaje al patrimonio inmaterial y al arte de su gente</p>
+        </section>
+
+        <section class="seccion-destacada">
+            <h2>TRADICIONES, ARTE Y GASTRONOMÍA</h2>
+            <div class="grid-cultura">
+                <article class="card">
+                    <img src="../img/alfombra_8.jpg" alt="Exhibición de alfombras azerbaiyanas con el motivo Buta">
+                    <div class="card-contenido">
+                        <h3>El Arte del Tejido de Alfombras</h3>
+                        <p>Patrimonio Cultural Inmaterial de la UNESCO. Utiliza complejos símbolos geométricos y el icónico motivo Buta, que representa ancestralmente la vida, la continuidad y la eternidad en cada pieza artesanal.</p>
+                        <a href="patrimonio.html#patrimonio-unesco" class="btn-saber-mas">Más detalles</a>
+                    </div>
+                </article>
+
+                <article class="card">
+                    <img src="../img/gastronomia_2.jpg" alt="Plato tradicional de arroz Plav y banquete azerbaiyano">
+                    <div class="card-contenido">
+                        <h3>Gastronomía Tradicional</h3>
+                        <p>El exquisito arroz Plav, acompañado de hierbas frescas, carnes y especias locales, servido junto al reconfortante té negro en los tradicionales vasos en forma de pera (Armudu) como símbolo de hospitalidad.</p>
+                        <a href="patrimonio.html#gastronomia-rituales" class="btn-saber-mas">Más detalles</a>
+                    </div>
+                </article>
+
+                <article class="card card-centrada">
+                    <img src="../img/musica_4.jpg" alt="Músico tocando el instrumento tradicional Tar en Azerbaiyán">
+                    <div class="card-contenido">
+                        <h3>Música Tradicional Mugham</h3>
+                        <p>Una de las expresiones musicales más singulares del Cáucaso, declarada Patrimonio de la Humanidad por la UNESCO, que combina magistralmente poesía lírica e improvisación instrumental profunda.</p>
+                        <a href="patrimonio.html#patrimonio-unesco" class="btn-saber-mas">Más detalles</a>
+                    </div>
+                </article>
+            </div>
+        </section>
+    </main>
+
+    <footer class="pie-pagina">
+        <p>&copy; 2026 Guía Turística de Azerbaiyán - Proyecto Académico UNAD | Accesibilidad</p>
+    </footer>
+
+    <script src="../js/elementos.js"></script>
+</body>
+</html>

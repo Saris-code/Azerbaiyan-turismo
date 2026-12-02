@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Azerbaiyán Turístico</title>
+    <link rel="icon" href="../img/logo.png">
+    <link rel="stylesheet" href="../css/estilos.css">
+</head>
+<body>
+    <!-- Barra superior con saludo dinámico por hora/idioma y selector ES | EN -->
+    <div class="barra-superior">
+        <span id="mensaje-bienvenida" class="mensaje-dinamico">¡Bienvenido a Azerbaiyán!</span>
+        <span class="idiomas"><a href="index.html">ES</a> | <a href="index-en.html">EN</a></span>
+    </div>
+
+    <!-- Navegación y Logo con menú desplegable -->
+    <header class="cabecera">
+        <div class="contenedor-cabecera">
+            <a href="index.html" class="logo">
+                <img src="../img/logo.png" alt="Logo Azerbaiyán Turístico">
+            </a>
+            <nav class="menu-navegacion" aria-label="Navegación principal">
+                <ul>
+                    <li><a href="index.html" class="activo">Inicio</a></li>
+                    <li class="tiene-submenu">
+                        <a href="destinos.html" aria-haspopup="true" aria-expanded="false">Destinos ▾</a>
+                        <ul class="submenu">
+                            <li><a href="destinos.html">Todos los destinos</a></li>
+                            <li><a href="patrimonio.html#ruta-baku">Bakú y Gobustán</a></li>
+                            <li><a href="patrimonio.html#ruta-sheki">Sheki y Yanar Dag</a></li>
+                        </ul>
+                    </li>
+                    <li class="tiene-submenu">
+                        <a href="cultura.html" aria-haspopup="true" aria-expanded="false">Cultura ▾</a>
+                        <ul class="submenu">
+                            <li><a href="cultura.html">Expresiones culturales</a></li>
+                            <li><a href="patrimonio.html#patrimonio-unesco">Patrimonio UNESCO</a></li>
+                            <li><a href="patrimonio.html#gastronomia-rituales">Gastronomía y Té</a></li>
+                        </ul>
+                    </li>
+                    <li><a href="patrimonio.html">Guía Ampliada</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+<!-- Carrusel / Slider dinámico de imágenes -->
+        <section class="seccion-carrusel" aria-label="Galería destacada de Azerbaiyán">
+            <div class="bloque-carrusel">
+                <div class="slideshow-container">
+                    <div class="mySlides fade">
+                        <div class="numbertext">1 / 4</div>
+                        <img src="../img/baku.jpg" alt="Vista panorámica de la arquitectura moderna e histórica de Bakú, capital de Azerbaiyán">
+                        <div class="caption-slide">Bakú: Encuentro entre la Ciudad Amurallada y la modernidad del Caspio</div>
+                    </div>
+
+                    <div class="mySlides fade">
+                        <div class="numbertext">2 / 4</div>
+                        <img src="../img/gobustan.jpg" alt="Arte rupestre milenario en los Petroglifos de Gobustán">
+                        <div class="caption-slide">Gobustán: Más de 40.000 años de arte rupestre Patrimonio de la Humanidad</div>
+                    </div>
+
+                    <div class="mySlides fade">
+                        <div class="numbertext">3 / 4</div>
+                        <img src="../img/gastronomia_8.jpg" alt="Plato tradicional de arroz Plav y banquete con especias de la Ruta de la Seda">
+                        <div class="caption-slide">Gastronomía de la Ruta de la Seda: Sabores ancestrales y hospitalidad</div>
+                    </div>
+
+                    <div class="mySlides fade">
+                        <div class="numbertext">4 / 4</div>
+                        <img src="../img/alfombra_5.jpg" alt="Exhibición de alfombras tradicionales azerbaiyanas con motivos geométricos">
+                        <div class="caption-slide">Tejido de Alfombras: Arte simbólico reconocido por la UNESCO</div>
+                    </div>
+
+                    <a class="prev" role="button" tabindex="0" aria-label="Imagen anterior">&#10094;</a>
+                    <a class="next" role="button" tabindex="0" aria-label="Imagen siguiente">&#10095;</a>
+                </div>
+
+                    <div class="controles-carrusel">
+                        <div class="dots-contenedor">
+                            <span class="dot" aria-label="Ir a diapositiva 1"></span>
+                            <span class="dot" aria-label="Ir a diapositiva 2"></span>
+                            <span class="dot" aria-label="Ir a diapositiva 3"></span>
+                            <span class="dot" aria-label="Ir a diapositiva 4"></span>
+                        </div>
+                        <button type="button" class="btn-pausa-carrusel" aria-pressed="false">Pausar</button>
+                        <span class="estado-carrusel" aria-live="polite">Reproducción automática activa</span>
+                    </div>
+        </section>
+
+        <!-- Encabezado principal -->
+        <section class="encabezado-seccion">
+            <h1>Bienvenidos a Azerbaiyán: Tierra de Fuego y Tradición</h1>
+            <p>Un puente de respeto y admiración hacia una cultura única en el Cáucaso</p>
+        </section>
+
+        <!-- Sección de Experiencias Destacadas -->
+        <section class="seccion-destacada">
+            <h2>EXPERIENCIAS DESTACADAS</h2>
+            <div class="grid-cards">
+                <article class="card">
+                    <img src="../img/baku_3.jpg" alt="Torres de la Llama iluminadas y arquitectura antigua en Bakú">
+                    <div class="card-contenido">
+                        <h3>Arquitectura y Modernidad</h3>
+                        <p>Bakú ofrece un contraste fascinante entre la Ciudad Amurallada (Icherisheher) y los vanguardistas rascacielos futuristas de las Torres de la Llama, que simbolizan la riqueza petrolera y la identidad del país.</p>
+                        <a href="destinos.html" class="btn-saber-mas">Explorar destinos</a>
+                    </div>
+                </article>
+
+                <article class="card">
+                    <img src="../img/gastronomia_4.jpg" alt="Plato tradicional de arroz Plav y banquete con especias de la Ruta de la Seda">
+                    <div class="card-contenido">
+                        <h3>Gastronomía de la Ruta de la Seda</h3>
+                        <p>La cocina azerbaiyana destaca por sus ricos aromas y especias. El emblemático arroz Plav, acompañado de hierbas frescas y té negro servido en tradicionales vasos en forma de pera (Armudu), refleja la legendaria hospitalidad local.</p>
+                        <a href="cultura.html" class="btn-saber-mas">Descubrir cultura</a>
+                    </div>
+                </article>
+
+                <article class="card">
+                    <img src="../img/alfombra_3.jpg" alt="Exhibición de alfombras tradicionales azerbaiyanas con motivos geométricos">
+                    <div class="card-contenido">
+                        <h3>Arte y Tejido de Alfombras</h3>
+                        <p>Reconocido por la UNESCO como Patrimonio Cultural Inmaterial, el tejido de alfombras en Azerbaiyán utiliza símbolos ancestrales como el motivo Buta, representando la eternidad y la vida en cada obra artesanal.</p>
+                        <a href="patrimonio.html#patrimonio-unesco" class="btn-saber-mas">Ver patrimonio</a>
+                    </div>
+                </article>
+            </div>
+        </section>
+    </main>
+
+    <!-- Pie de página -->
+    <footer class="pie-pagina">
+        <p>&copy; 2026 Guía Turística de Azerbaiyán - Proyecto Académico UNAD | Accesibilidad</p>
+    </footer>
+
+    <script src="../js/elementos.js"></script>
+</body>
+</html>

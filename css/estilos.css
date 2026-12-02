@@ -1,0 +1,506 @@
+/* ==========================================
+   1. ESTILOS GLOBALES Y ACCESIBILIDAD
+   ========================================== */
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: #ece8fa;
+    color: #111111;
+    line-height: 1.5;
+}
+
+/* Accesibilidad WCAG: Estilo de enfoque visible para navegación por teclado */
+a:focus, button:focus {
+    outline: 3px solid #004085;
+    outline-offset: 3px;
+}
+
+/* Selector de idiomas superior + mensaje dinámico */
+.barra-superior {
+    background-color: #b7a3f5;
+    color: #111111;
+    padding: 6px 20px;
+    font-size: 0.9rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.barra-superior a {
+    color: #111111;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.barra-superior a:hover {
+    text-decoration: underline;
+}
+
+.mensaje-dinamico {
+    font-weight: bold;
+    color: #1a1a1a;
+}
+
+/* ==========================================
+   2. NAVEGACIÓN, MENÚ DESPLEGABLE Y ENCABEZADO
+   ========================================== */
+.cabecera, header {
+    background-color: #c6b5fc;
+    border-bottom: 1px solid #9e8be0;
+    padding: 10px 0;
+}
+
+.contenedor-cabecera {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 20px;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.logo img, header img {
+    max-width: 45px;
+    height: auto;
+    display: inline-block;
+    vertical-align: middle;
+}
+
+.menu-navegacion ul, nav ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    gap: 25px;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+.menu-navegacion li, nav li {
+    position: relative;
+}
+
+.menu-navegacion a, nav a {
+    text-decoration: none;
+    color: #1a1a1a;
+    font-weight: bold;
+    padding: 6px 10px;
+    border-radius: 4px;
+    display: inline-block;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.menu-navegacion a:hover, nav a:hover {
+    background-color: rgba(0, 86, 179, 0.12);
+    color: #0056b3;
+}
+
+/* Enlace activo con alto contraste (#0056b3 con texto blanco) */
+.menu-navegacion a.activo, nav a.activo {
+    background-color: #0056b3;
+    color: #ffffff;
+}
+
+/* Submenú desplegable (controlado con mouseover/mouseout en JS + soporte hover/focus) */
+.menu-navegacion .submenu, nav .submenu {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    background-color: #ffffff;
+    border: 1px solid #b5a6e8;
+    border-radius: 6px;
+    box-shadow: 0 6px 14px rgba(0, 0, 0, 0.14);
+    min-width: 210px;
+    padding: 6px 0;
+    z-index: 50;
+    flex-direction: column;
+    gap: 0;
+}
+
+.menu-navegacion li.abierto > .submenu,
+nav li.abierto > .submenu,
+.menu-navegacion li:focus-within > .submenu,
+nav li:focus-within > .submenu {
+    display: flex;
+}
+
+.submenu a {
+    width: 100%;
+    box-sizing: border-box;
+    border-radius: 0;
+    padding: 8px 14px;
+    color: #111111;
+    font-weight: normal;
+}
+
+.submenu a:hover {
+    background-color: #0056b3;
+    color: #ffffff;
+}
+
+/* ==========================================
+   3. SLIDER / CARRUSEL DE IMÁGENES
+   ========================================== */
+.seccion-carrusel {
+    max-width: 1100px;
+    margin: 20px auto;
+    padding: 0 20px;
+}
+
+.slideshow-container {
+    max-width: 100%;
+    position: relative;
+    margin: auto;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.12);
+    background-color: #1b1b1b;
+}
+
+.mySlides {
+    display: none;
+}
+
+.mySlides img {
+    width: 100%;
+    max-height: 360px;
+    object-fit: cover;
+    display: block;
+}
+
+.prev, .next {
+    cursor: pointer;
+    position: absolute;
+    top: 50%;
+    width: auto;
+    margin-top: -22px;
+    padding: 14px 16px;
+    color: #ffffff;
+    background-color: rgba(0, 0, 0, 0.55);
+    font-weight: bold;
+    font-size: 18px;
+    transition: background-color 0.3s ease;
+    border-radius: 0 4px 4px 0;
+    user-select: none;
+    text-decoration: none;
+}
+
+.next {
+    right: 0;
+    border-radius: 4px 0 0 4px;
+}
+
+.prev:hover, .next:hover {
+    background-color: rgba(0, 0, 0, 0.85);
+}
+
+.caption-slide {
+    color: #ffffff;
+    background-color: rgba(0, 0, 0, 0.65);
+    font-size: 1.05rem;
+    padding: 10px 16px;
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    box-sizing: border-box;
+    text-align: center;
+}
+
+.numbertext {
+    color: #ffffff;
+    background-color: rgba(0, 0, 0, 0.6);
+    font-size: 0.85rem;
+    padding: 6px 10px;
+    position: absolute;
+    top: 8px;
+    left: 8px;
+    border-radius: 4px;
+}
+
+.dots-contenedor {
+    text-align: center;
+    margin-top: 10px;
+}
+
+.dot {
+    cursor: pointer;
+    height: 14px;
+    width: 14px;
+    margin: 0 4px;
+    background-color: #9b93b8;
+    border-radius: 50%;
+    display: inline-block;
+    transition: background-color 0.3s ease;
+}
+
+.dot.activo-dot, .dot:hover {
+    background-color: #0056b3;
+}
+
+.fade {
+    animation-name: fade;
+    animation-duration: 0.8s;
+}
+
+@keyframes fade {
+    from { opacity: 0.4; }
+    to { opacity: 1; }
+}
+
+/* ==========================================
+   4. BANNER PRINCIPAL (HERO) Y ENCABEZADOS
+   ========================================== */
+.encabezado-seccion, .texto-banner {
+    text-align: center;
+    margin: 20px 0;
+}
+
+main section h1, main section h2, main section h3, main section p {
+    text-align: center;
+}
+
+.banner-principal, .banner, .hero {
+    max-width: 1100px;
+    margin: 20px auto;
+    text-align: center;
+    padding: 0 20px;
+}
+
+.banner-principal img, .banner img, .hero img {
+    width: 100%;
+    max-height: 280px;
+    object-fit: cover;
+    border-radius: 8px;
+    display: block;
+}
+
+/* ==========================================
+   5. TARJETAS (CARDS) Y BOTONES
+   ========================================== */
+.card, .tarjeta {
+    background: #ffffff;
+    border: 1px solid #d5d0e6;
+    border-radius: 8px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.06);
+    overflow: hidden;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.card img, .tarjeta img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+    display: block;
+    margin-bottom: 10px;
+}
+
+.card-contenido {
+    padding: 15px;
+    text-align: center;
+}
+
+.card-contenido h2,
+.card-contenido h3 {
+    margin-top: 0;
+    margin-bottom: 10px;
+    font-size: 1.1rem;
+    color: #111111;
+}
+
+.card-contenido p {
+    margin: 0;
+    font-size: 0.95rem;
+    color: #333333;
+}
+
+/* Botón con contraste alto (#0056b3 -> 7.04:1 con texto blanco) */
+.card-contenido .btn-saber-mas,
+.btn-saber-mas {
+    display: inline-block;
+    margin-top: 15px;
+    padding: 8px 16px;
+    background-color: #0056b3;
+    color: #ffffff;
+    text-decoration: none;
+    border: none;
+    border-radius: 4px;
+    font-size: 0.9rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+.card-contenido .btn-saber-mas:hover,
+.btn-saber-mas:hover {
+    background-color: #003d80;
+}
+
+/* ==========================================
+   6. ESTRUCTURAS GRID (CSS GRID)
+   ========================================== */
+.grid-cards, .grid-inicio, .experiencias-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    max-width: 1100px;
+    margin: 20px auto;
+    padding: 0 20px;
+}
+
+.grid-cuadricula, .grid-destinos, .grid-cultura {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 25px;
+    max-width: 950px;
+    margin: 20px auto;
+    padding: 0 20px;
+}
+
+.grid-cultura .card:last-child,
+.grid-cultura .tarjeta:last-child {
+    grid-column: 1 / -1;
+    justify-self: center;
+    width: 50%;
+}
+
+/* ==========================================
+   7. PIE DE PÁGINA (Contraste #333333)
+   ========================================== */
+.pie-pagina, footer {
+    text-align: center;
+    padding: 20px;
+    margin-top: 40px;
+    border-top: 1px solid #9e8be0;
+    background-color: #c6b5fc;
+    color: #333333;
+    font-size: 0.9rem;
+}
+
+/* ==========================================
+   7A. FICHAS AMPLIADAS CON CARRUSEL (GUÍA AMPLIADA)
+   ========================================== */
+.contenedor-ampliado {
+    max-width: 980px;
+    margin: 25px auto;
+    padding: 0 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+}
+
+.ficha-ampliada {
+    background-color: #ffffff;
+    border: 1px solid #d5d0e6;
+    border-radius: 10px;
+    padding: 22px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.06);
+}
+
+.ficha-ampliada h3 {
+    color: #0056b3;
+    font-size: 1.35rem;
+    margin-top: 16px;
+    margin-bottom: 10px;
+    text-align: left;
+}
+
+.ficha-ampliada p {
+    color: #222222;
+    font-size: 0.98rem;
+    text-align: left;
+    margin-bottom: 12px;
+}
+
+.lista-detalles {
+    text-align: left;
+    color: #222222;
+    padding-left: 20px;
+    margin: 10px 0 16px 0;
+}
+
+.lista-detalles li {
+    margin-bottom: 6px;
+}
+
+/* ==========================================
+   7C. CONTROLES DE ACCESIBILIDAD EN CARRUSEL Y MENÚ
+   ========================================== */
+.controles-carrusel {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 14px;
+    margin-top: 10px;
+    flex-wrap: wrap;
+}
+
+.controles-carrusel .dots-contenedor {
+    margin-top: 0;
+}
+
+.btn-pausa-carrusel {
+    background-color: #0056b3;
+    color: #ffffff;
+    border: 2px solid #003d80;
+    border-radius: 4px;
+    padding: 6px 12px;
+    font-size: 0.85rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+.btn-pausa-carrusel:hover {
+    background-color: #003d80;
+}
+
+.estado-carrusel {
+    font-size: 0.85rem;
+    color: #222222;
+    font-weight: bold;
+}
+
+.menu-navegacion a:focus-visible,
+nav a:focus-visible,
+.btn-pausa-carrusel:focus-visible,
+.prev:focus-visible,
+.next:focus-visible,
+.dot:focus-visible {
+    outline: 3px solid #002b5c;
+    outline-offset: 2px;
+}
+
+/* ==========================================
+   8. DISEÑO ADAPTABLE - MEDIA QUERIES (MÓVILES)
+   ========================================== */
+@media (max-width: 768px) {
+    .grid-cards,
+    .grid-inicio,
+    .grid-cuadricula,
+    .grid-destinos,
+    .grid-cultura {
+        grid-template-columns: 1fr;
+    }
+
+    .grid-cultura .card:last-child,
+    .grid-cultura .tarjeta:last-child {
+        width: 100%;
+    }
+
+    .menu-navegacion .submenu,
+    nav .submenu {
+        position: static;
+        box-shadow: none;
+        margin-top: 6px;
+    }
+}

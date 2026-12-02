@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Azerbaijan Tourism</title>
+    <link rel="icon" href="../img/logo.png">
+    <link rel="stylesheet" href="../css/estilos.css">
+</head>
+<body>
+    <!-- Top bar with dynamic greeting by time/language and ES | EN switcher -->
+    <div class="barra-superior">
+        <span id="mensaje-bienvenida" class="mensaje-dinamico">Welcome to Azerbaijan!</span>
+        <span class="idiomas"><a href="index.html">ES</a> | <a href="index-en.html">EN</a></span>
+    </div>
+
+    <!-- Header and navigation with dropdown menu -->
+    <header class="cabecera">
+        <div class="contenedor-cabecera">
+            <a href="index-en.html" class="logo">
+                <img src="../img/logo.png" alt="Azerbaijan Tourism Logo">
+            </a>
+            <nav class="menu-navegacion" aria-label="Main navigation">
+                <ul>
+                    <li><a href="index-en.html" class="activo">Home</a></li>
+                    <li class="tiene-submenu">
+                        <a href="destinos-en.html" aria-haspopup="true" aria-expanded="false">Destinations ▾</a>
+                        <ul class="submenu">
+                            <li><a href="destinos-en.html">All destinations</a></li>
+                            <li><a href="patrimonio-en.html#ruta-baku">Baku and Gobustan</a></li>
+                            <li><a href="patrimonio-en.html#ruta-sheki">Sheki and Yanar Dag</a></li>
+                        </ul>
+                    </li>
+                    <li class="tiene-submenu">
+                        <a href="cultura-en.html" aria-haspopup="true" aria-expanded="false">Culture ▾</a>
+                        <ul class="submenu">
+                            <li><a href="cultura-en.html">Cultural expressions</a></li>
+                            <li><a href="patrimonio-en.html#patrimonio-unesco">UNESCO Heritage</a></li>
+                            <li><a href="patrimonio-en.html#gastronomia-rituales">Gastronomy and Tea</a></li>
+                        </ul>
+                    </li>
+                    <li><a href="patrimonio-en.html">Expanded Guide</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <!-- Dynamic image slider / carousel -->
+        <section class="seccion-carrusel" aria-label="Featured gallery of Azerbaijan">
+            <div class="bloque-carrusel">
+                <div class="slideshow-container">
+                    <div class="mySlides fade">
+                        <div class="numbertext">1 / 4</div>
+                        <img src="../img/baku.jpg" alt="Panoramic view of modern and historic architecture in Baku, capital of Azerbaijan">
+                        <div class="caption-slide">Baku: Where the Walled City meets Caspian modernity</div>
+                    </div>
+
+                    <div class="mySlides fade">
+                        <div class="numbertext">2 / 4</div>
+                        <img src="../img/gobustan.jpg" alt="Ancient rock carvings at Gobustan National Park">
+                        <div class="caption-slide">Gobustan: Over 40,000 years of UNESCO World Heritage rock art</div>
+                    </div>
+
+                    <div class="mySlides fade">
+                        <div class="numbertext">3 / 4</div>
+                        <img src="../img/gastronomia_8.jpg" alt="Traditional Azerbaijani Plov rice dish with Silk Road spices">
+                        <div class="caption-slide">Silk Road Gastronomy: Ancestral flavors and warm hospitality</div>
+                    </div>
+
+                    <div class="mySlides fade">
+                        <div class="numbertext">4 / 4</div>
+                        <img src="../img/alfombra_5.jpg" alt="Display of traditional Azerbaijani carpets with geometric motifs">
+                        <div class="caption-slide">Carpet Weaving: Symbolic art recognized by UNESCO</div>
+                    </div>
+
+                    <a class="prev" role="button" tabindex="0" aria-label="Previous image">&#10094;</a>
+                    <a class="next" role="button" tabindex="0" aria-label="Next image">&#10095;</a>
+                </div>
+
+                    <div class="controles-carrusel">
+                        <div class="dots-contenedor">
+                            <span class="dot" aria-label="Go to slide 1"></span>
+                            <span class="dot" aria-label="Go to slide 2"></span>
+                            <span class="dot" aria-label="Go to slide 3"></span>
+                            <span class="dot" aria-label="Go to slide 4"></span>
+                        </div>
+                        <button type="button" class="btn-pausa-carrusel" aria-pressed="false">Pause</button>
+                        <span class="estado-carrusel" aria-live="polite">Auto-play active</span>
+                    </div>
+        </section>
+
+        <!-- Main heading -->
+        <section class="encabezado-seccion">
+            <h1>Welcome to Azerbaijan: Land of Fire and Tradition</h1>
+            <p>A bridge of respect and admiration toward a unique culture in the Caucasus</p>
+        </section>
+
+        <!-- Featured experiences section -->
+        <section class="seccion-destacada">
+            <h2>FEATURED EXPERIENCES</h2>
+            <div class="grid-cards">
+                <article class="card">
+                    <img src="../img/baku_3.jpg" alt="Illuminated Flame Towers and historic architecture in Baku">
+                    <div class="card-contenido">
+                        <h3>Architecture and Modernity</h3>
+                        <p>Baku offers a fascinating contrast between the Walled City (Icherisheher) and the futuristic skyscrapers of the Flame Towers, symbolizing the country's energy heritage and identity.</p>
+                        <a href="destinos-en.html" class="btn-saber-mas">Explore destinations</a>
+                    </div>
+                </article>
+
+                <article class="card">
+                    <img src="../img/gastronomia_4.jpg" alt="Traditional Plov rice dish and Silk Road banquet">
+                    <div class="card-contenido">
+                        <h3>Silk Road Gastronomy</h3>
+                        <p>Azerbaijani cuisine stands out for its rich aromas and spices. Iconic Plov rice, paired with fresh herbs and black tea served in traditional pear-shaped glasses (Armudu), reflects local hospitality.</p>
+                        <a href="cultura-en.html" class="btn-saber-mas">Discover culture</a>
+                    </div>
+                </article>
+
+                <article class="card">
+                    <img src="../img/alfombra_3.jpg" alt="Traditional Azerbaijani carpet exhibit with geometric patterns">
+                    <div class="card-contenido">
+                        <h3>Carpet Art and Weaving</h3>
+                        <p>Recognized by UNESCO as Intangible Cultural Heritage, Azerbaijani carpet weaving features ancestral symbols such as the Buta motif, representing life and eternity in every handcrafted piece.</p>
+                        <a href="patrimonio-en.html#patrimonio-unesco" class="btn-saber-mas">View heritage</a>
+                    </div>
+                </article>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="pie-pagina">
+        <p>&copy; 2026 Azerbaijan Tourism Guide - UNAD Academic Project | Accessibility</p>
+    </footer>
+
+    <script src="../js/elementos.js"></script>
+</body>
+</html>
